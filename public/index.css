@@ -1,164 +1,82 @@
-*
-{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-body
-{
-  font-family: 'Poppins', system-ui, sans-serif;
-  background: #111;
-  color: #fff;
-}
-.showcase
-{
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 100px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: #111;
-}
-.showcase video
-{
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.8;
-}
-.overlay
-{
-  position: absolute;
-  inset: 0;
-  background: #14c0d6ce;
-  mix-blend-mode: overlay;
-}
-.text
-{
-  position: relative;
-  z-index: 1;
-  max-width: 900px;
-}
-.text h1
-{
-  font-size: clamp(2.25rem, 9vw, 5em);
-  font-weight: 800;
-  line-height: 1em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
-}
-.text .tagline
-{
-  font-size: clamp(1.5rem, 6.5vw, 4em);
-  font-weight: 700;
-  line-height: 1em;
-  text-transform: uppercase;
-  margin: 0;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
-}
-.text p
-{
-  font-size: 1.1em;
-  margin: 20px 0;
-  font-weight: 400;
-  max-width: 700px;
-}
-.actions
-{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.button
-{
-  display: inline-block;
-  font-size: 1em;
-  background: #fff;
-  padding: 12px 30px;
-  text-transform: uppercase;
-  text-decoration: none;
-  font-weight: 500;
-  color: #111;
-  letter-spacing: 2px;
-  transition: letter-spacing 0.2s, background 0.2s, color 0.2s;
-}
-.button:hover
-{
-  letter-spacing: 6px;
-}
-.button:focus-visible
-{
-  outline: 3px solid #14c0d6;
-  outline-offset: 3px;
-}
-
-/* Staggered fade-up for the hero text; delay set per element via --delay */
-.reveal
-{
-  opacity: 0;
-  transform: translateY(20px);
-  animation: reveal 0.8s ease-out forwards;
-  animation-delay: var(--delay, 0s);
-}
-@keyframes reveal
-{
-  to
-  {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-footer
-{
-  position: absolute;
-  bottom: 10px;
-  width: 100%;
-  text-align: center;
-  font-size: 0.9em;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-@media (max-width: 991px)
-{
-  .showcase
-  {
-    padding: 40px;
-  }
-}
-
-@media (max-width: 480px)
-{
-  .showcase
-  {
-    padding: 24px 20px 60px;
-  }
-  .actions
-  {
-    flex-direction: column;
-  }
-  .button
-  {
-    text-align: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce)
-{
-  .reveal
-  {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-  .button,
-  .button:hover
-  {
-    transition: none;
-    letter-spacing: 2px;
-  }
-}
+/* Tokens
+   ink     #16110c  copper-black, the only text colour on light
+   paper   #ffffff
+   stone   #6b6158  secondary text (6:1 on paper)
+   rule    #e9e3dc
+   orange  #ef7d00  Zambian flag orange: current-role marker, scan line and contact band
+   night   #1b1511  dark ground, copper-brown rather than grey-black
+   Type: Familjen Grotesk, one family; 4 sizes: 88 / 24 / 19 / 15
+   The one bold thing: the statement, over a slow-moving signal grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1511);--ink:light-dark(#16110c,#f3ece4);--stone:light-dark(#6b6158,#b3a79b);--rule:light-dark(#e9e3dc,#3a2f27);--orange:#ef7d00;--bone:#efe6d6;--font:"Familjen Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;position:relative;background:var(--bg);color:var(--ink);font:400 19px/1.55 var(--font);overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+h1,h2,p{margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:20px max(5vw,16px);max-width:1290px;margin:0 auto;font-size:15px}
+nav b{font-size:19px;font-weight:700;letter-spacing:-.01em}
+nav div{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 0;color:var(--stone)}
+nav a:hover{color:var(--ink)}
+.hero{padding-top:clamp(24px,6vw,88px)}
+.state{font-size:clamp(40px,6.6vw,88px);font-weight:700;line-height:1.02;letter-spacing:-.03em;max-width:14.5em;text-wrap:balance}
+.lede{font-size:24px;line-height:1.4;max-width:30em;color:var(--stone)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;border:2px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--orange);border-color:var(--orange);color:#16110c}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 72px;border-top:2px solid var(--ink);padding-top:28px}
+h2{font-size:15px;font-weight:700;margin-bottom:16px}
+.about p{margin-bottom:16px;max-width:31em}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.jobs .dot{width:10px;height:10px;border-radius:50%;background:var(--rule);box-shadow:inset 0 0 0 2px var(--stone);grid-row:span 2;align-self:center}
+.jobs .dot.me{background:var(--orange);box-shadow:none}
+.jobs b{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.jobs span{color:var(--stone);font-size:17px;grid-column:2}
+.jobs time{color:var(--stone);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;grid-column:3;grid-row:1}
+.contact{background:var(--orange);color:#16110c}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.contact h2{font-size:clamp(40px,5.4vw,72px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0}
+.contact p{margin-top:12px;font-size:19px;max-width:24em}
+.contact a{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:2px solid #16110c;text-decoration:none;font-size:21px;font-weight:600;overflow-wrap:anywhere}
+.contact a small{font-size:15px;font-weight:400}
+.contact a:hover{border-bottom-width:4px;padding-bottom:10px}
+.contact a:focus-visible{outline-color:#16110c}
+footer{font-size:15px;color:var(--stone)}
+footer{padding:22px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:800px){.cols,.contact .wrap{grid-template-columns:minmax(0,1fr)}.lede{font-size:21px}}
+@media(max-width:460px){.jobs li{grid-template-columns:auto minmax(0,1fr)}.jobs time{grid-column:2;grid-row:auto}.jobs .dot{grid-row:span 3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.next{margin-top:36px}
+.interests{margin:0;display:grid;gap:0}
+.interests div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 0;border-top:1px solid var(--rule)}
+.interests dt{font-weight:600;font-size:19px;line-height:1.35}
+.interests dd{margin:0;color:var(--stone);font-size:17px;line-height:1.5;max-width:34em}
+/* Texture: paper grain over the page, and a slow signal grid behind the hero, like readings arriving from a field of sensors */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 1.4 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{position:relative;isolation:isolate;overflow:clip}
+.hero .lede{margin-top:clamp(24px,3vw,36px)}
+.grid-bg{position:absolute;z-index:-1;top:0;bottom:0;left:16%;right:-6%;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);mask-image:radial-gradient(closest-side,#000 45%,transparent 100%)}
+.grid-bg::before{content:"";position:absolute;inset:-48px;background-image:radial-gradient(circle,light-dark(#c4b29f,#54463a) 1.8px,transparent 2.3px);background-size:16px 16px;animation:drift 8s linear infinite}
+.grid-bg::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,light-dark(#ef7d0040,#ef7d0050),transparent);animation:scan 5s ease-in-out infinite}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(16px,16px,0)}}
+@keyframes scan{0%{transform:translateX(0)}60%,100%{transform:translateX(450%)}}
+.state,.lede{text-shadow:0 0 18px var(--bg)}
+.ping{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--orange);opacity:0;animation:ping 4s ease-out infinite}
+.ping::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--orange);animation:ring 4s ease-out infinite;animation-delay:inherit}
+@keyframes ping{0%{opacity:0}8%{opacity:1}55%{opacity:.9}80%,100%{opacity:0}}
+@keyframes ring{0%{transform:scale(1);opacity:.9}60%,100%{transform:scale(6);opacity:0}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.state.rise{animation-delay:.05s}.lede.rise{animation-delay:.25s}.actions.rise{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.jobs .dot.me{animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{box-shadow:0 0 0 0 #ef7d0066}50%{box-shadow:0 0 0 7px #ef7d0000}}
+.btn{transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.jobs li{transition:padding-left .25s}
+.jobs li:hover{padding-left:8px}
+@media(prefers-reduced-motion:reduce){.grid-bg::before,.grid-bg::after,.ping,.ping::after,.rise,.jobs .dot.me{animation:none}.grid-bg::after,.ping{display:none}.btn,.jobs li{transition:none}}
