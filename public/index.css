@@ -54,10 +54,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .next{margin-top:36px}
 .interests{margin:0;display:grid;gap:0}
-.interests div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--rule)}
-.interests dt{font-weight:600}
-.interests dd{margin:0;color:var(--stone);font-size:17px}
-@media(max-width:460px){.interests div{grid-template-columns:minmax(0,1fr)}}
+.interests div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 0;border-top:1px solid var(--rule)}
+.interests dt{font-weight:600;font-size:19px;line-height:1.35}
+.interests dd{margin:0;color:var(--stone);font-size:17px;line-height:1.5;max-width:34em}
 /* Texture: paper grain over the page, and a slow signal grid behind the hero, like readings arriving from a field of sensors */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 1.4 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero{position:relative;isolation:isolate;overflow:clip}
