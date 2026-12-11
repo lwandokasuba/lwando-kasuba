@@ -58,7 +58,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .interests dt{font-weight:600;font-size:19px;line-height:1.35}
 .interests dd{margin:0;color:var(--stone);font-size:17px;line-height:1.5;max-width:34em}
 /* Texture: paper grain over the page, and a slow signal grid behind the hero, like readings arriving from a field of sensors */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 1.4 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 1.4 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero{position:relative;isolation:isolate;overflow:clip}
 .hero .lede{margin-top:clamp(24px,3vw,36px)}
 .grid-bg{position:absolute;z-index:-1;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 85% 95% at 75% 45%,#000 25%,transparent 85%);mask-image:radial-gradient(ellipse 85% 95% at 75% 45%,#000 25%,transparent 85%)}
