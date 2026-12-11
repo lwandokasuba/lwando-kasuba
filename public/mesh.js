@@ -1,21 +1,20 @@
-// Animated mesh gradient behind the hero: domain-warped fbm on one WebGL canvas,
+// Animated mesh gradient behind the whole page: domain-warped fbm on one WebGL canvas,
 // sampled along a circle so it loops seamlessly, with a 4x4 Bayer dither against banding.
 (function () {
-  var hero = document.querySelector('.hero');
+  var root = document.documentElement;
   var cv = document.querySelector('.mesh');
-  if (!hero || !cv) return;
+  if (!cv) return;
 
+  // The site's own colours: page background, a warm off-white, bone, then a soft copper.
+  // Light ends in a pale orange and dark in a burnt one, so the headline stays readable.
   var PALETTES = {
-    noir: ['#08090b', '#2f3237', '#8b9099', '#f3f4f6'],
-    mint: ['#f7f4e8', '#dcecd9', '#9ccfb2', '#5c9c85'],
-    plum: ['#180814', '#48103e', '#95275f', '#e07a9c'],
-    neon: ['#04060a', '#7dff4d', '#ff2f92', '#29e6ff']
+    light: ['#ffffff', '#f7f2eb', '#efe6d6', '#f3c08a'],
+    dark: ['#1b1511', '#241c16', '#3a2f27', '#6e3b12']
   };
   var dark = matchMedia('(prefers-color-scheme: dark)');
   var still = matchMedia('(prefers-reduced-motion: reduce)');
   function stops() {
-    var name = hero.dataset[dark.matches ? 'meshDark' : 'meshLight'] || (dark.matches ? 'noir' : 'mint');
-    var hex = PALETTES[name] || PALETTES.mint;
+    var hex = PALETTES[dark.matches ? 'dark' : 'light'];
     return hex.map(function (h) {
       var n = parseInt(h.slice(1), 16);
       return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
@@ -23,7 +22,7 @@
   }
 
   var gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
-  if (!gl) { hero.classList.add('no-webgl'); return; }
+  if (!gl) { root.classList.add('no-webgl'); return; }
 
   var vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var fs = [
@@ -63,7 +62,7 @@
     gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
     gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  } catch (e) { hero.classList.add('no-webgl'); return; }
+  } catch (e) { root.classList.add('no-webgl'); return; }
   gl.useProgram(pr);
 
   // One full-screen triangle: no seam down the diagonal.
@@ -86,7 +85,7 @@
   }
 
   var PERIOD = 40000; // ms for one full turn of the circle, then the frame repeats exactly
-  var target = [0, 0], ptr = [0, 0], visible = true, raf = 0, t0 = performance.now();
+  var target = [0, 0], ptr = [0, 0], raf = 0, t0 = performance.now();
   addEventListener('pointermove', function (e) {
     target = [e.clientX / innerWidth - .5, .5 - e.clientY / innerHeight];
   }, { passive: true });
@@ -98,10 +97,9 @@
     gl.uniform1f(U.u_t, still.matches ? 0 : ((now - t0) % PERIOD) / PERIOD * 6.283185307);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  function loop(now) { draw(now); raf = visible && !document.hidden && !still.matches ? requestAnimationFrame(loop) : 0; }
+  function loop(now) { draw(now); raf = !document.hidden && !still.matches ? requestAnimationFrame(loop) : 0; }
   function start() { if (!raf) raf = requestAnimationFrame(loop); }
 
-  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(hero);
   document.addEventListener('visibilitychange', start);
   addEventListener('resize', function () { draw(performance.now()); });
   dark.addEventListener('change', function () { setPalette(); draw(performance.now()); });
