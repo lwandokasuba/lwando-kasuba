@@ -58,3 +58,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:800px){.cols,.contact .wrap{grid-template-columns:minmax(0,1fr)}.lede{font-size:21px}}
 @media(max-width:460px){.seeds .seed:nth-child(n+11){display:none}.jobs li{grid-template-columns:auto minmax(0,1fr)}.jobs time{grid-column:2;grid-row:auto}.jobs .seed{grid-row:span 3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seeds .seed{animation:none}}
+.next{margin-top:36px}
+.interests{margin:0;display:grid;gap:0}
+.interests div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--rule)}
+.interests dt{font-weight:600}
+.interests dd{margin:0;color:var(--stone);font-size:17px}
+@media(max-width:460px){.interests div{grid-template-columns:minmax(0,1fr)}}
