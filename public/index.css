@@ -59,13 +59,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .interests dd{margin:0;color:var(--stone);font-size:17px}
 @media(max-width:460px){.interests div{grid-template-columns:minmax(0,1fr)}}
 /* Texture: paper grain over the page, and a slow signal grid behind the hero, like readings arriving from a field of sensors */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:light-dark(.5,.6);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 1.4 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 1.4 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero{position:relative;isolation:isolate;overflow:clip}
 .hero .lede{margin-top:clamp(24px,3vw,36px)}
 .grid-bg{position:absolute;z-index:-1;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 80% 45%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 80% 45%,#000 10%,transparent 75%)}
-.grid-bg::before{content:"";position:absolute;inset:-48px;background-image:radial-gradient(circle,light-dark(#c4b29f,#54463a) 1.8px,transparent 2.3px);background-size:24px 24px;animation:drift 30s linear infinite}
-.grid-bg::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,light-dark(#ef7d0022,#ef7d0030),transparent);animation:scan 9s ease-in-out infinite}
+.grid-bg::before{content:"";position:absolute;inset:-48px;background-image:radial-gradient(circle,light-dark(#c4b29f,#54463a) 1.8px,transparent 2.3px);background-size:24px 24px;animation:drift 12s linear infinite}
+.grid-bg::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,light-dark(#ef7d0040,#ef7d0050),transparent);animation:scan 5s ease-in-out infinite}
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(24px,24px,0)}}
 @keyframes scan{0%{transform:translateX(0)}60%,100%{transform:translateX(450%)}}
 .state,.lede{text-shadow:0 0 18px var(--bg)}
-@media(prefers-reduced-motion:reduce){.grid-bg::before,.grid-bg::after{animation:none}.grid-bg::after{display:none}}
+.ping{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--orange);opacity:0;animation:ping 4s ease-out infinite}
+.ping::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--orange);animation:ring 4s ease-out infinite;animation-delay:inherit}
+@keyframes ping{0%{opacity:0}8%{opacity:1}55%{opacity:.9}80%,100%{opacity:0}}
+@keyframes ring{0%{transform:scale(1);opacity:.9}60%,100%{transform:scale(6);opacity:0}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.state.rise{animation-delay:.05s}.lede.rise{animation-delay:.25s}.actions.rise{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.jobs .dot.me{animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{box-shadow:0 0 0 0 #ef7d0066}50%{box-shadow:0 0 0 7px #ef7d0000}}
+.btn{transition:background-color .2s,border-color .2s,color .2s,transform .2s}
+.jobs li{transition:padding-left .25s}
+.jobs li:hover{padding-left:8px}
+@media(prefers-reduced-motion:reduce){.grid-bg::before,.grid-bg::after,.ping,.ping::after,.rise,.jobs .dot.me{animation:none}.grid-bg::after,.ping{display:none}.btn,.jobs li{transition:none}}
