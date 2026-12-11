@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1511);--ink:light-dark(#16110c,#f3ece4);--stone:light-dark(#6b6158,#b3a79b);--rule:light-dark(#e9e3dc,#3a2f27);--orange:#ef7d00;--bone:#efe6d6;--font:"Familjen Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.55 var(--font);overflow-x:clip}
+body{margin:0;position:relative;background:var(--bg);color:var(--ink);font:400 19px/1.55 var(--font);overflow-x:clip}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
 h1,h2,p{margin:0}
@@ -64,3 +64,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .interests dt{font-weight:600}
 .interests dd{margin:0;color:var(--stone);font-size:17px}
 @media(max-width:460px){.interests div{grid-template-columns:minmax(0,1fr)}}
+/* Texture: paper grain over the whole page, and a field of carved nsolo pits drifting behind the hero */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:light-dark(.5,.6);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 1.4 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{position:relative;isolation:isolate;overflow:clip}
+.hero::after{content:"";position:absolute;z-index:-1;top:-10%;right:-20%;width:90%;height:140%;--pit:light-dark(#f4ece2,#262019);--lip:light-dark(#ffffff,#3a2f27);background-image:radial-gradient(ellipse 34% 26% at 50% 50%,var(--pit) 60%,var(--lip) 62%,transparent 66%);background-size:92px 72px;-webkit-mask-image:radial-gradient(ellipse at 75% 45%,#000 20%,transparent 68%);mask-image:radial-gradient(ellipse at 75% 45%,#000 20%,transparent 68%);animation:drift 40s linear infinite}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-92px,-72px,0)}}
+.state,.lede{text-shadow:0 0 18px var(--bg)}
+.seeds .seed:nth-child(10){animation:sow .5s cubic-bezier(.3,1.4,.5,1) both 740ms,pulse 3.2s ease-in-out 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ef7d0055}50%{box-shadow:0 0 0 10px #ef7d0000}}
+@media(max-width:600px){.hero::after{right:-40%;width:140%;opacity:.7}}
+@media(prefers-reduced-motion:reduce){.hero::after,.seeds .seed:nth-child(10){animation:none}}
