@@ -5,11 +5,10 @@
   var cv = document.querySelector('.mesh');
   if (!cv) return;
 
-  // The site's own colours: page background, a warm off-white, bone, then a soft copper.
-  // Light ends in a pale orange and dark in a burnt one, so the headline stays readable.
+  // The site's own colours: page background, warm bone, sand, then the copper orange.
   var PALETTES = {
-    light: ['#ffffff', '#f7f2eb', '#efe6d6', '#f3c08a'],
-    dark: ['#1b1511', '#241c16', '#3a2f27', '#6e3b12']
+    light: ['#ffffff', '#f6ead9', '#f1cfa3', '#ef9a45'],
+    dark: ['#1b1511', '#2e2219', '#5a3a22', '#a85a14']
   };
   var dark = matchMedia('(prefers-color-scheme: dark)');
   var still = matchMedia('(prefers-reduced-motion: reduce)');
